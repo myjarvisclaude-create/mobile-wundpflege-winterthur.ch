@@ -1,0 +1,139 @@
+@font-face {
+  font-family: "Figtree";
+  src: url("fonts/figtree-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+/* Farben aus dem Logo: Nachtblau, Blattgrün, Tropfenblau */
+:root {
+  --nacht: #17303f;
+  --blatt: #3c7413;
+  --blatt-hell: #e5f1d8;
+  --tropfen: #0f64a3;
+  --tropfen-hell: #e3f1fa;
+  --text: #24333c;
+  --rand: clamp(1.25rem, 5vw, 4.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  color: var(--text);
+  background: #fff;
+  font: 400 1.1875rem/1.6 "Figtree", Verdana, sans-serif;
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { color: var(--nacht); line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 5.4vw, 4.1rem); font-weight: 750; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.45rem; font-weight: 700; }
+p { max-width: 62ch; }
+p + p { margin-top: 1.1rem; }
+a { color: var(--tropfen); text-underline-offset: 0.18em; }
+a:focus-visible { outline: 3px solid var(--tropfen); outline-offset: 4px; border-radius: 4px; }
+
+.sprung { position: absolute; left: -999rem; padding: 0.8rem 1.2rem; background: #fff; }
+.sprung:focus { left: 1rem; top: 1rem; z-index: 2; }
+.breite { width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: var(--rand); }
+
+.leiste { position: sticky; top: 0; z-index: 1; background: var(--blatt-hell); }
+.leiste .breite { display: flex; align-items: center; gap: 1.8rem; min-height: 4.5rem; }
+.marke { display: flex; align-items: center; gap: 0.7rem; min-height: 2.75rem; margin-right: auto; color: var(--nacht); font-weight: 700; line-height: 1.15; text-decoration: none; }
+.marke img { width: 2.1rem; height: auto; }
+.marke span span { white-space: nowrap; }
+.leiste nav { display: flex; gap: 1.8rem; }
+.leiste nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--nacht); text-decoration: none; }
+.leiste nav a:hover { text-decoration: underline; }
+
+/* Die geschwungene Kante nimmt die Blattform des Logos auf */
+.held { background: var(--blatt-hell); border-bottom-left-radius: clamp(5rem, 22vw, 20rem) 60%; }
+.held .breite {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(15rem, 34vw, 28rem);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  padding-block: clamp(1.5rem, 3vw, 3rem) clamp(3rem, 6vw, 5rem);
+}
+.held img { width: 100%; height: auto; }
+.held .tropfen { border-radius: 50% 0 50% 50%; }
+.leitsatz { margin-top: 1.4rem; font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.5; max-width: 44ch; }
+.anruf { margin-top: clamp(1.8rem, 3.5vw, 2.8rem); display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.8rem; }
+
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.75rem;
+  padding: 0.6rem 1.7rem;
+  border-radius: 999px;
+  background: var(--nacht);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.knopf:hover { background: var(--tropfen); }
+.knopf.klein { min-height: 2.75rem; padding: 0.3rem 1.3rem; font-size: 1.1rem; }
+.textlink { display: inline-flex; align-items: center; min-height: 2.75rem; overflow-wrap: anywhere; }
+
+.teil { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.zwei { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); }
+
+.staerken { margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2rem clamp(1.8rem, 4vw, 3.5rem); }
+.staerken h3 { margin-bottom: 0.7rem; color: var(--blatt); }
+
+.zuweisung { background: var(--tropfen-hell); }
+.wege { margin-top: 2.2rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem clamp(2rem, 6vw, 6rem); }
+.unter { margin-top: 0.9rem; }
+.wege ol { margin: 1.2rem 0 0; padding: 0; list-style: none; counter-reset: schritt; }
+.wege li { position: relative; padding: 0 0 1.6rem 3.9rem; counter-increment: schritt; max-width: 34rem; }
+.wege li::before { content: counter(schritt); position: absolute; left: 0; top: 0; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; background: var(--tropfen); color: #fff; font-weight: 700; border-radius: 50% 0 50% 50%; }
+.wege li strong { display: block; color: var(--nacht); font-size: 1.25rem; line-height: 1.3; padding-top: 0.4rem; margin-bottom: 0.3rem; }
+.schluss { margin-top: 2rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem clamp(2rem, 6vw, 6rem); align-items: center; }
+.foto { display: block; width: 100%; height: auto; border-radius: 0 2.5rem 2.5rem 2.5rem; }
+.zwei .foto { margin-top: 1.8rem; }
+.fakten { margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.fakten li { position: relative; padding: 0.25rem 0 0.25rem 1.9rem; font-weight: 700; color: var(--nacht); }
+.fakten li::before { content: ""; position: absolute; left: 0; top: 0.72rem; width: 0.95rem; height: 0.95rem; background: var(--blatt); border-radius: 50% 0 50% 50%; }
+.fragen p { margin-top: 0.6rem; }
+.fragen p + h3 { margin-top: 2rem; }
+.recht { max-width: 56rem; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.recht h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1.4rem; overflow-wrap: break-word; hyphens: auto; }
+.recht h2 { font-size: 1.5rem; margin: 2.4rem 0 0.7rem; }
+.recht address { font-style: normal; }
+.recht li { max-width: 60ch; margin-bottom: 0.3rem; }
+.recht ul + p { margin-top: 1.1rem; }
+
+.merke { margin-top: 2.2rem; padding: 1.4rem 1.6rem; background: var(--blatt-hell); border-radius: 0 1.6rem 1.6rem 1.6rem; color: var(--nacht); }
+
+.kontakt { background: var(--nacht); color: #e4edf2; }
+.kontakt h2 { color: #fff; }
+.kontakt a { color: #fff; }
+.kontakt a:focus-visible { outline-color: #fff; }
+.nummer { display: inline-block; min-height: 2.75rem; font-size: clamp(2.3rem, 6.5vw, 4.2rem); font-weight: 750; line-height: 1.2; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
+.nummer:hover { text-decoration: underline; text-decoration-thickness: 0.06em; }
+.kontakt .textlink { font-size: 1.3rem; }
+.kontakt .zwei > div:last-child > p:first-child { margin-bottom: 1.4rem; }
+
+.fuss { background: var(--nacht); color: #b9c9d2; font-size: 1rem; }
+.fuss .breite { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 2rem; padding-block: 1.2rem 1.6rem; }
+.fuss p { margin: 0; display: flex; align-items: center; min-height: 2.75rem; }
+.fuss p { flex-wrap: wrap; column-gap: 1.6rem; }
+.fuss a { color: inherit; display: inline-flex; align-items: center; min-height: 2.75rem; }
+.fuss a:focus-visible { outline-color: #fff; }
+
+@media (max-width: 52rem) {
+  .leiste nav { display: none; }
+  .zwei, .staerken, .wege, .schluss { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40rem) {
+  .held .breite { grid-template-columns: minmax(0, 1fr); padding-block: 1.8rem 4.5rem; }
+  .held .breite { padding-bottom: 3rem; }
+  .held .tropfen { width: 72%; margin-left: auto; }
+  .anruf .knopf { width: 100%; justify-content: center; }
+  .leiste .breite { gap: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .leiste, .held, .zuweisung, .kontakt, .fuss { position: static; background: none; color: #000; } .kontakt h2, .kontakt a { color: #000; } }

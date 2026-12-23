@@ -1,0 +1,10 @@
+{
+  "name": "Mobile Wundpflege Winterthur",
+  "short_name": "Wundpflege",
+  "lang": "de-CH",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#17303f",
+  "icons": [{ "src": "bilder/symbol-192.png", "sizes": "192x192", "type": "image/png" }]
+}
